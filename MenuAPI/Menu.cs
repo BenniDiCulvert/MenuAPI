@@ -1611,7 +1611,6 @@ namespace MenuAPI
         /// <summary>
         /// Draws the menu item description.
         /// </summary>
-        /// <param name="menuItemsOffset"></param>
         /// <param name="descriptionY"></param>
         /// <returns>The new descriptionY value</returns>
         private float DrawDescription(float descriptionY)
@@ -1690,7 +1689,7 @@ namespace MenuAPI
                 SetTextCentre(true);
                 float textMinX = (headerSize.Key / 2f) / MenuController.ScreenWidth;
                 float textMaxX = (Width - 10f) / MenuController.ScreenWidth;
-                float textY = menuItemsOffset / MenuController.ScreenHeight + (18f / MenuController.ScreenHeight) + (48f / MenuController.ScreenHeight);
+                float textY = NormY(MenuItemsYOffset + 18f + 48f);
                 font = 23;
                 Call((CitizenFX.Core.Native.Hash)0xADA9255D, font);
                 long _text = Call<long>(_CREATE_VAR_STRING, 10, "LITERAL_STRING", $"{currentMenuItem.Description}");

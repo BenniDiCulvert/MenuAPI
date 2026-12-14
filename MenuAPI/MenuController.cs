@@ -69,6 +69,7 @@ namespace MenuAPI
         public static bool PreventExitingMenu { get; set; } = false;
         public static bool DisableBackButton { get; set; } = false;
         public static bool SetDrawOrder { get; set; } = true;
+#if FIVEM
         public static bool MenuToggleKeyIsValid
         {
             get
@@ -77,6 +78,7 @@ namespace MenuAPI
                 return keyInt >= 0 && keyInt <= 402; // 402 is max control value allowed after TU3788
             }
         }
+#endif
         public static Control MenuToggleKey { get; set; }
 #if FIVEM
             = Control.InteractionMenu;
@@ -451,6 +453,7 @@ namespace MenuAPI
         /// <returns></returns>
         private async Task ProcessToggleMenuButton()
         {
+#if FIVEM
             // Skip if keyboard key is invalid and this is the input mode. Controller input is hardcoded and should be
             // detected regardless.
             if (!MenuToggleKeyIsValid && Game.CurrentInputMode == InputMode.MouseAndKeyboard)
@@ -459,7 +462,6 @@ namespace MenuAPI
                 return;
             }
 
-#if FIVEM
             await ProcessToggleMenuButtonFiveM();
 #endif
 #if REDM
