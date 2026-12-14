@@ -658,25 +658,30 @@ namespace MenuAPI
         }
 
         /// <summary>
-        /// Removes all menu items.
+        /// Removes all menu items and their submenu bindings, including items hidden by a filter.
+        /// Items added again must be bound again.
         /// </summary>
         public void ClearMenuItems()
         {
-            CurrentIndex = 0;
-            ViewIndexOffset = 0;
-            MenuItems.Clear();
-            FilterItems.Clear();
+            ClearMenuItems(false);
         }
 
         /// <summary>
-        /// Removes all menu items.
+        /// Removes all menu items and their submenu bindings, including items hidden by a filter.
+        /// Items added again must be bound again.
         /// </summary>
+        /// <param name="dontResetIndex">Whether to preserve the current index and view offset.</param>
         public void ClearMenuItems(bool dontResetIndex)
         {
             if (!dontResetIndex)
             {
                 CurrentIndex = 0;
                 ViewIndexOffset = 0;
+            }
+            // Use the backing collection: a filter only hides items and does not remove their bindings.
+            foreach (var item in MenuItems)
+            {
+                MenuController.MenuButtons.Remove(item);
             }
             MenuItems.Clear();
             FilterItems.Clear();
@@ -694,7 +699,8 @@ namespace MenuAPI
         }
 
         /// <summary>
-        /// Removes the item at that index.
+        /// Removes the item at that index and its submenu binding.
+        /// An item added again must be bound again.
         /// </summary>
         /// <param name="itemIndex"></param>
         public void RemoveMenuItem(int itemIndex)
@@ -717,7 +723,8 @@ namespace MenuAPI
         }
 
         /// <summary>
-        /// Removes the specified <see cref="MenuItem"/> from this <see cref="Menu"/>.
+        /// Removes the specified <see cref="MenuItem"/> and its submenu binding from this <see cref="Menu"/>,
+        /// including its filtered view. An item added again must be bound again.
         /// </summary>
         /// <param name="item"></param>
         public void RemoveMenuItem(MenuItem item)
@@ -738,6 +745,8 @@ namespace MenuAPI
                 }
             }
             MenuItems.Remove(item);
+            FilterItems.Remove(item);
+            MenuController.MenuButtons.Remove(item);
         }
 
         /// <summary>
